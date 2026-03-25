@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./it-monitor-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_PATH=/data/app.db
+      - SECRET_KEY=breyttu-thessu-i-leynilegan-lykil
+    volumes:
+      - db-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./it-monitor-frontend
+      args:
+        # Breyttu þessu í réttu IP/domain á þínum server
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db-data:
